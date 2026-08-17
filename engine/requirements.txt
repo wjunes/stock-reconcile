@@ -1,0 +1,12 @@
+# StockReconcile — Python Engine Dependencies
+#
+# Stage 1: No runtime dependencies yet.
+# Stage 2 will add:
+#   openpyxl>=3.1.0     — read/write Excel files (.xlsx)
+#   xlrd>=2.0.1         — read legacy .xls files
+#
+# Development / testing:
+#   pytest>=8.0.0
+#   pytest-cov>=4.0.0
+
+# (intentionally empty for Stage 1)

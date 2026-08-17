@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <!--
+    CSP: restrict to local resources only.
+    script-src 'self' allows the preload script and our own JS modules.
+    No CDN, no inline scripts, no eval — Electron security best practices.
+  -->
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="
+      default-src 'self';
+      script-src  'self';
+      style-src   'self' 'unsafe-inline';
+      img-src     'self' data:;
+      font-src    'self';
+      object-src  'none';
+    "
+  />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StockReconcile</title>
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+
+<body>
+  <div id="app">
+
+    <!-- ── Header ─────────────────────────────────────────────────── -->
+    <header class="app-header">
+      <h1 class="app-header__title" data-i18n="header.title">StockReconcile</h1>
+      <p  class="app-header__subtitle" data-i18n="header.subtitle">Comparación de inventarios</p>
+    </header>
+
+    <!-- ── Main ───────────────────────────────────────────────────── -->
+    <main class="app-main">
+
+      <!-- File Selection -->
+      <section class="files-section" aria-label="Selección de archivos">
+
+        <!-- Previous inventory -->
+        <article class="file-card" id="filePrevious" aria-labelledby="prevLabel">
+          <div class="file-card__badge">
+            <span class="file-card__badge-dot" aria-hidden="true"></span>
+            <span data-i18n="files.previous.label">Inventario anterior</span>
+          </div>
+
+          <div class="file-card__hint" data-i18n="files.previous.hint">
+            Seleccione el archivo del período anterior
+          </div>
+
+          <!-- File info (shown after a file is selected) -->
+          <div class="file-card__info" aria-live="polite">
+            <span class="file-card__name" id="prevFileName"></span>
+            <span class="file-card__size" id="prevFileSize"></span>
+          </div>
+
+          <button
+            class="btn btn--secondary"
+            id="btnSelectPrevious"
+            type="button"
+            data-i18n="files.previous.button"
+            aria-describedby="prevFileName"
+          >
+            Seleccionar archivo
+          </button>
+        </article>
+
+        <!-- Current inventory -->
+        <article class="file-card" id="fileCurrent" aria-labelledby="currLabel">
+          <div class="file-card__badge">
+            <span class="file-card__badge-dot" aria-hidden="true"></span>
+            <span data-i18n="files.current.label">Inventario actual</span>
+          </div>
+
+          <div class="file-card__hint" data-i18n="files.current.hint">
+            Seleccione el archivo del período actual
+          </div>
+
+          <div class="file-card__info" aria-live="polite">
+            <span class="file-card__name" id="currFileName"></span>
+            <span class="file-card__size" id="currFileSize"></span>
+          </div>
+
+          <button
+            class="btn btn--secondary"
+            id="btnSelectCurrent"
+            type="button"
+            data-i18n="files.current.button"
+            aria-describedby="currFileName"
+          >
+            Seleccionar archivo
+          </button>
+        </article>
+
+      </section>
+
+      <!-- Compare Action -->
+      <div class="action-bar">
+        <button
+          class="btn btn--primary"
+          id="btnCompare"
+          type="button"
+          disabled
+          data-i18n="actions.compare"
+          aria-live="polite"
+        >
+          Comparar inventarios
+        </button>
+      </div>
+
+      <!-- Status -->
+      <section class="status-bar" id="statusBar" role="status" aria-live="polite">
+        <span class="status-bar__indicator" aria-hidden="true"></span>
+        <div>
+          <p class="status-bar__text" id="statusMessage" data-i18n="status.idle">
+            Esperando archivos...
+          </p>
+          <div class="progress-bar" id="progressBar" role="progressbar"
+               aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="progress-bar__fill" id="progressFill"></div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ── Footer ─────────────────────────────────────────────────── -->
+    <footer class="app-footer">
+      <span class="app-footer__version" id="versionLabel"></span>
+    </footer>
+
+  </div><!-- /#app -->
+
+  <!--
+    ES modules — loaded after DOM is ready.
+    No inline scripts allowed by CSP.
+  -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

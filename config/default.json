@@ -1,0 +1,39 @@
+{
+  "_comment": "StockReconcile — default configuration. Override per environment or per client.",
+
+  "app": {
+    "name": "StockReconcile",
+    "version": "0.1.0",
+    "defaultLocale": "es"
+  },
+
+  "comparison": {
+    "_comment": "Column mapping — keys are logical names; values are the actual Excel column headers.",
+    "_comment2": "These will be overridable per country/client in a future configuration layer.",
+    "columns": {
+      "key":         "SKU",
+      "quantity":    "Cantidad",
+      "description": "Descripcion"
+    },
+    "worksheet": null,
+    "ignoreCase": true,
+    "trimWhitespace": true
+  },
+
+  "output": {
+    "defaultDirectory": null,
+    "fileNameTemplate": "diferencias_{timestamp}.xlsx",
+    "includeUnchanged": false
+  },
+
+  "logging": {
+    "level": "info",
+    "maxFileSizeMb": 10,
+    "maxFiles": 5
+  },
+
+  "engine": {
+    "type": "python",
+    "timeout": 300
+  }
+}

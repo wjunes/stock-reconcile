@@ -1,0 +1,115 @@
+# ============================================================
+# StockReconcile — .gitignore
+# Node.js | Electron | Python | Build artifacts
+# ============================================================
+
+# ── Node.js ──────────────────────────────────────────────────
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.npm
+.yarn-integrity
+package-lock.json
+yarn.lock
+
+# ── Electron build output ────────────────────────────────────
+dist/
+out/
+build/
+*.AppImage
+*.dmg
+*.exe
+*.deb
+*.rpm
+
+# ── Python ───────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.pyd
+
+# Virtual environments
+.venv/
+venv/
+env/
+.env/
+ENV/
+env.bak/
+venv.bak/
+Pipfile.lock
+
+# Distribution / packaging
+engine/python/dist/
+engine/python/build/
+engine/python/*.egg-info/
+.eggs/
+
+# pytest
+.pytest_cache/
+.coverage
+htmlcov/
+
+# mypy / pyright
+.mypy_cache/
+.pyright/
+
+# ── Logs ─────────────────────────────────────────────────────
+logs/
+*.log
+*.log.*
+
+# Electron-log default location (platform-specific, never commit)
+# macOS: ~/Library/Logs/StockReconcile
+# Windows: %APPDATA%\StockReconcile\logs
+# Linux: ~/.config/StockReconcile/logs
+
+# ── Environment & Secrets ────────────────────────────────────
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+*.cert
+secrets/
+
+# ── Inventory files — NEVER commit real client data ──────────
+# Excel files with real inventory data must never be tracked.
+*.xlsx
+*.xls
+*.xlsm
+*.xlsb
+*.csv
+
+# Exception: allow placeholder/sample files in tests/fixtures
+!tests/fixtures/*.xlsx
+!tests/fixtures/*.csv
+
+# ── Temporary / OS files ─────────────────────────────────────
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+desktop.ini
+ehthumbs.db
+
+# ── Editor / IDE ─────────────────────────────────────────────
+.vscode/
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+*.sublime-project
+*.sublime-workspace
+.history/
+
+# ── Electron Fiddle ──────────────────────────────────────────
+.electron-fiddle/
+
+# ── Coverage & Reports ───────────────────────────────────────
+coverage/
+test-results/
+junit.xml

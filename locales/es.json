@@ -1,0 +1,71 @@
+{
+  "app": {
+    "title": "StockReconcile",
+    "subtitle": "Reconciliación de inventarios"
+  },
+
+  "header": {
+    "title": "StockReconcile",
+    "subtitle": "Comparación de inventarios"
+  },
+
+  "files": {
+    "previous": {
+      "label": "Inventario anterior",
+      "hint": "Seleccione el archivo del período anterior",
+      "button": "Seleccionar archivo",
+      "buttonChange": "Cambiar archivo"
+    },
+    "current": {
+      "label": "Inventario actual",
+      "hint": "Seleccione el archivo del período actual",
+      "button": "Seleccionar archivo",
+      "buttonChange": "Cambiar archivo"
+    }
+  },
+
+  "actions": {
+    "compare": "Comparar inventarios",
+    "cancel": "Cancelar",
+    "openResult": "Abrir resultado",
+    "newComparison": "Nueva comparación"
+  },
+
+  "status": {
+    "idle": "Esperando archivos...",
+    "filePartial": "Seleccione el segundo archivo para continuar",
+    "ready": "Listo para comparar",
+    "processing": "Procesando...",
+    "complete": "Comparación completada",
+    "error": "Se produjo un error"
+  },
+
+  "validation": {
+    "selectBothFiles": "Seleccione ambos archivos de inventario antes de continuar.",
+    "sameFile": "Los archivos seleccionados son iguales. Seleccione archivos diferentes.",
+    "fileValid": "Archivo válido"
+  },
+
+  "errors": {
+    "FILE_NOT_FOUND": "No se pudo acceder al archivo seleccionado. Verifique que el archivo exista.",
+    "FILE_PERMISSION_DENIED": "No se tienen permisos para leer el archivo seleccionado.",
+    "FILE_ACCESS_ERROR": "No se pudo acceder al archivo seleccionado. Verifique que el archivo exista y tenga permisos de lectura.",
+    "FILE_LOCKED": "El archivo está siendo utilizado por otra aplicación. Ciérrela e intente nuevamente.",
+    "FILE_TOO_LARGE": "El archivo es demasiado grande para ser procesado.",
+    "UNSUPPORTED_FORMAT": "El formato del archivo no es compatible. Utilice archivos Excel (.xlsx, .xls, .xlsm).",
+    "INVALID_FORMAT": "El archivo no tiene el formato esperado.",
+    "CORRUPT_FILE": "El archivo parece estar dañado y no puede ser abierto.",
+    "COLUMN_NOT_FOUND": "No se encontró la columna requerida en el archivo.",
+    "INVALID_DATA": "El archivo contiene datos no válidos.",
+    "MISSING_KEY_COLUMN": "No se encontró la columna identificadora de productos.",
+    "PROCESSING_ERROR": "Se produjo un error durante el procesamiento. Intente nuevamente.",
+    "EXPORT_ERROR": "No se pudo generar el archivo de resultados.",
+    "ENGINE_NOT_AVAILABLE": "El motor de procesamiento no está disponible.",
+    "INVALID_ARGUMENT": "Argumento no válido.",
+    "UNKNOWN_ERROR": "Se produjo un error inesperado."
+  },
+
+  "footer": {
+    "version": "Versión {{version}}"
+  }
+}

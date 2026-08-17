@@ -1,0 +1,71 @@
+{
+  "app": {
+    "title": "StockReconcile",
+    "subtitle": "Inventory reconciliation"
+  },
+
+  "header": {
+    "title": "StockReconcile",
+    "subtitle": "Inventory comparison"
+  },
+
+  "files": {
+    "previous": {
+      "label": "Previous inventory",
+      "hint": "Select the file for the previous period",
+      "button": "Select file",
+      "buttonChange": "Change file"
+    },
+    "current": {
+      "label": "Current inventory",
+      "hint": "Select the file for the current period",
+      "button": "Select file",
+      "buttonChange": "Change file"
+    }
+  },
+
+  "actions": {
+    "compare": "Compare inventories",
+    "cancel": "Cancel",
+    "openResult": "Open result",
+    "newComparison": "New comparison"
+  },
+
+  "status": {
+    "idle": "Waiting for files...",
+    "filePartial": "Select the second file to continue",
+    "ready": "Ready to compare",
+    "processing": "Processing...",
+    "complete": "Comparison complete",
+    "error": "An error occurred"
+  },
+
+  "validation": {
+    "selectBothFiles": "Please select both inventory files before continuing.",
+    "sameFile": "The selected files are the same. Please select different files.",
+    "fileValid": "File is valid"
+  },
+
+  "errors": {
+    "FILE_NOT_FOUND": "The selected file could not be found. Please verify the file exists.",
+    "FILE_PERMISSION_DENIED": "You do not have permission to read the selected file.",
+    "FILE_ACCESS_ERROR": "Could not access the selected file. Please verify the file exists and is readable.",
+    "FILE_LOCKED": "The file is being used by another application. Close it and try again.",
+    "FILE_TOO_LARGE": "The file is too large to process.",
+    "UNSUPPORTED_FORMAT": "The file format is not supported. Please use Excel files (.xlsx, .xls, .xlsm).",
+    "INVALID_FORMAT": "The file does not have the expected format.",
+    "CORRUPT_FILE": "The file appears to be damaged and cannot be opened.",
+    "COLUMN_NOT_FOUND": "The required column was not found in the file.",
+    "INVALID_DATA": "The file contains invalid data.",
+    "MISSING_KEY_COLUMN": "The product identifier column was not found.",
+    "PROCESSING_ERROR": "An error occurred during processing. Please try again.",
+    "EXPORT_ERROR": "The result file could not be generated.",
+    "ENGINE_NOT_AVAILABLE": "The processing engine is not available.",
+    "INVALID_ARGUMENT": "Invalid argument.",
+    "UNKNOWN_ERROR": "An unexpected error occurred."
+  },
+
+  "footer": {
+    "version": "Version {{version}}"
+  }
+}

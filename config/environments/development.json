@@ -1,0 +1,6 @@
+{
+  "_comment": "Development environment overrides",
+  "logging": {
+    "level": "debug"
+  }
+}
